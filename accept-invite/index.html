@@ -32,6 +32,13 @@
     p { color: var(--muted); margin-bottom: 20px; }
     ol { text-align: left; color: var(--fg); margin: 0 auto 28px; max-width: 420px; padding-left: 22px; }
     ol li { margin-bottom: 10px; }
+    .callout {
+      text-align: left; color: var(--fg); background: var(--card);
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 14px 16px; margin: 0 auto 28px; max-width: 420px;
+      font-size: 16px; line-height: 1.5;
+    }
+    #open-hint { color: var(--fg); margin: 14px auto 0; max-width: 420px; font-size: 16px; line-height: 1.5; }
     .btn {
       display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
       font-weight: 600; padding: 14px 24px; border-radius: 12px; min-width: 220px;
@@ -51,16 +58,18 @@
     <div id="with-token">
       <p id="intro-copy">If Volari is already on this phone, tap below to open your invitation.</p>
       <a id="open-app" class="btn" href="#">Open in Volari</a>
+      <p id="open-hint" class="hidden" role="status"></p>
       <p id="status-message" class="hidden"></p>
       <div id="install-block">
-        <p style="margin-top:28px">Don't have the app yet?</p>
+        <p style="margin-top:28px">New to Volari? Three steps:</p>
         <ol>
-          <li>Install Volari on this phone from TestFlight (Apple's free app for pre-release apps):<br>
+          <li>Install Volari from TestFlight (Apple's free app for pre-release apps):<br>
             <a class="btn secondary" href="https://testflight.apple.com/join/Aw1P5pxV" rel="noopener">Install Volari</a>
           </li>
-          <li>Open Volari once.</li>
-          <li>Come back here and tap <strong>Open in Volari</strong> above, or tap the invitation link again.</li>
+          <li><strong>Go back to your invite email or text and tap the invite link again.</strong> It brings you back to this page.</li>
+          <li>Tap <strong>Open in Volari</strong> above, then tap <strong>Open</strong> when your phone asks. You'll create your password in the app.</li>
         </ol>
+        <div class="callout"><strong>Volari opened on a Sign in screen?</strong> You don't have a password yet. Go back to your invite and tap the link to create your account.</div>
       </div>
       <p id="expiry-line" class="hidden"></p>
     </div>
@@ -86,7 +95,17 @@
       var PREVIEW_TIMEOUT_MS = 4000; // F2-AC6
 
       var params = new URLSearchParams(window.location.search);
-      var token = params.get('token');
+      // A mail client can append a "." (or ")" etc.) to a linkified URL, and an
+      // HTML-escaped "&amp;" makes the key "amp;token". Tokens are base64url, so
+      // trailing characters outside that alphabet can never be part of one.
+      function normalizeToken(raw) {
+        if (!raw) return '';
+        var t = String(raw).trim();
+        var end = t.length;
+        while (end > 0 && !/[A-Za-z0-9_-]/.test(t.charAt(end - 1))) end--;
+        return t.slice(0, end);
+      }
+      var token = normalizeToken(params.get('token') || params.get('amp;token'));
       if (!token) {
         document.getElementById('with-token').className = 'hidden';
         document.getElementById('no-token').className = '';
@@ -99,6 +118,29 @@
       var appUrl = 'volari://accept-invite?token=' + encodeURIComponent(token);
       var openBtn = document.getElementById('open-app');
       openBtn.setAttribute('href', appUrl);
+
+      // D11: if the page is still in front ~2 s after the tap (the iOS "Open in
+      // Volari?" prompt was cancelled, or the app is not installed), say what to
+      // do. Going to the background (the app opened) cancels it.
+      var openHint = document.getElementById('open-hint');
+      var hintTimer = null;
+      var hintAllowed = true; // false once a terminal status replaces the steps
+      function cancelHint() {
+        if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+      }
+      openBtn.addEventListener('click', function () {
+        cancelHint();
+        hintTimer = setTimeout(function () {
+          hintTimer = null;
+          if (hintAllowed && document.visibilityState === 'visible') {
+            openHint.textContent = 'Nothing happened? Tap Open in Volari again and choose Open. No app yet? Follow the three steps below first.';
+            openHint.className = '';
+          }
+        }, 2000);
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') cancelHint();
+      });
 
       function formatExpiry(iso) {
         try {
@@ -170,6 +212,7 @@
         introCopy.className = 'hidden';
         installBlock.className = 'hidden';
         statusMessage.className = '';
+        hintAllowed = false; cancelHint(); openHint.className = 'hidden';
 
         if (data.status === 'accepted') {
           statusMessage.textContent = 'This invitation has already been used. Open Volari to sign in.';
@@ -184,6 +227,7 @@
           statusMessage.className = 'hidden';
           introCopy.className = '';
           installBlock.className = '';
+          hintAllowed = true;
         }
       }
 
