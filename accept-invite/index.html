@@ -139,7 +139,9 @@
         }, 2000);
       });
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState !== 'visible') cancelHint();
+        // Going to the background means the app opened: drop the timer, and a hint
+        // that already appeared (the person took > 2 s to tap Open) must not greet them on return.
+        if (document.visibilityState !== 'visible') { cancelHint(); openHint.className = 'hidden'; }
       });
 
       function formatExpiry(iso) {
