@@ -113,10 +113,10 @@
     .proof { font-weight: 600; }
     .demo video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--deep); display: block; }
     .role li { font-size: 18px; }
-    .faq { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
-    .faq details { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 4px 24px; }
-    .faq summary { cursor: pointer; font-weight: 600; font-size: 19px; padding: 16px 0; min-height: 48px; }
-    .faq p { color: var(--muted); padding-bottom: 20px; }
+    .faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+    .faq > div { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .faq h3 { font-size: 19px; font-weight: 600; }
+    .faq p { color: var(--muted); }
 
     #request { background: var(--deep); color: var(--on-deep); }
     .request { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
@@ -173,9 +173,9 @@
 <main>
   <section class="wrap hero">
     <div class="hero-text">
-      <p class="eyebrow">Skill tracking for gymnastics gyms</p>
-      <h1>The family hears about it before practice ends.</h1>
-      <p class="lede">Your coach taps once on the floor — "Back walkover: Mastered" — and the milestone lands on the parent's phone. No portal to check, no group chat.</p>
+      <p class="eyebrow">Skill tracking &amp; family updates for gymnastics gyms</p>
+      <h1>Every breakthrough reaches home.</h1>
+      <p class="lede">One tap on the floor sends the milestone to the family — with a short video of the skill and a place to ask questions. Not a portal. Not a group chat.</p>
       <!-- PROOF LINE: hidden until the real number is supplied. To show it, replace [X] and delete this comment's opening and closing markers.
       <p class="proof">At our pilot gym, [X]% of athletes had a parent-facing update within 24 hours.</p>
       -->
@@ -277,22 +277,22 @@
     <div class="wrap section">
       <h2>Fair questions.</h2>
       <div class="faq">
-        <details>
-          <summary>"We already have iClassPro."</summary>
+        <div>
+          <h3>We already use iClassPro. Do we still need this?</h3>
           <p>Keep it. Volari doesn't do billing, attendance, or enrollment. It does the one thing nothing else does: what the family sees.</p>
-        </details>
-        <details>
-          <summary>"Parents won't install another app."</summary>
+        </div>
+        <div>
+          <h3>Will parents really install another app?</h3>
           <p>They get an email invite, tap the link, and choose a password once. After that, updates come to them.</p>
-        </details>
-        <details>
-          <summary>"Is my athletes' data safe?"</summary>
+        </div>
+        <div>
+          <h3>Is my athletes' data safe?</h3>
           <p>Families see only their own child. Coaches see only their classes. Data is never public and <a href="/privacy/">never sold</a>.</p>
-        </details>
-        <details>
-          <summary>"What does it cost?"</summary>
+        </div>
+        <div>
+          <h3>What does it cost?</h3>
           <p>The 14-day trial is free, no card required. After that, one flat monthly price for your whole gym — no per-athlete surprises.</p>
-        </details>
+        </div>
       </div>
     </div>
   </section>
