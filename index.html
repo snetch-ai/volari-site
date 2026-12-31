@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Volari — skill tracking for gymnastics gyms</title>
-  <meta name="description" content="Volari helps gymnastics coaches track skill progress in seconds and keeps parents in the loop automatically. Free for 14 days, no card needed.">
+  <title>Volari · Skill tracking gymnastics gyms' families actually see</title>
+  <meta name="description" content="Skill tracking for gymnastics gyms. Coach taps once; the family gets the milestone on their phone.">
+  <link rel="canonical" href="https://volariapp.com/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Volari">
+  <meta property="og:url" content="https://volariapp.com/">
+  <meta property="og:title" content="Volari — families hear about it before practice ends">
+  <meta property="og:description" content="Skill tracking for gymnastics gyms. Coach taps once; the family gets the milestone on their phone.">
+  <meta property="og:image" content="https://volariapp.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Volari parent screen showing a gymnast's week, beside the Volari name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Volari — families hear about it before practice ends">
+  <meta name="twitter:description" content="Skill tracking for gymnastics gyms. Coach taps once; the family gets the milestone on their phone.">
+  <meta name="twitter:image" content="https://volariapp.com/img/og.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -95,6 +110,14 @@
     .steps h3 { font-size: 20px; font-weight: 600; }
     .steps p { color: var(--muted); }
 
+    .proof { font-weight: 600; }
+    .demo video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--deep); display: block; }
+    .role li { font-size: 18px; }
+    .faq { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+    .faq details { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 4px 24px; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 19px; padding: 16px 0; min-height: 48px; }
+    .faq p { color: var(--muted); padding-bottom: 20px; }
+
     #request { background: var(--deep); color: var(--on-deep); }
     .request { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
     .request-text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -151,11 +174,14 @@
   <section class="wrap hero">
     <div class="hero-text">
       <p class="eyebrow">Skill tracking for gymnastics gyms</p>
-      <h1>Parents see the skill the day it lands.</h1>
-      <p class="lede">A coach taps once on the gym floor. The family gets the milestone on their phone. You see which classes are being updated and which are not.</p>
+      <h1>The family hears about it before practice ends.</h1>
+      <p class="lede">Your coach taps once on the floor — "Back walkover: Mastered" — and the milestone lands on the parent's phone. No portal to check, no group chat.</p>
+      <!-- PROOF LINE: hidden until the real number is supplied. To show it, replace [X] and delete this comment's opening and closing markers.
+      <p class="proof">At our pilot gym, [X]% of athletes had a parent-facing update within 24 hours.</p>
+      -->
       <div class="cta-row">
         <a class="btn" href="#request">Get a free trial</a>
-        <a class="second" href="#trial">How the trial works</a>
+        <a class="second" href="#trial">See how it works</a>
       </div>
       <p class="small">For iPhone and iPad. USAG levels 1 to 10, Xcel Bronze to Sapphire, and recreational classes.</p>
     </div>
@@ -164,10 +190,19 @@
     </div>
   </section>
 
+  <!-- DEMO VIDEO: hidden until the video file and poster exist. To show it, add /video/demo.mp4 and /img/demo-poster.jpg, then delete this comment's opening and closing markers.
+  <section id="demo" class="wrap section demo">
+    <h2>See it in a minute.</h2>
+    <video controls playsinline preload="none" poster="/img/demo-poster.jpg" width="1920" height="1080">
+      <source src="/video/demo.mp4" type="video/mp4">
+    </video>
+  </section>
+  -->
+
   <section id="roles" class="band">
     <div class="wrap section">
       <div class="intro">
-        <h2>One update, three people served.</h2>
+        <h2>One tap. Three people in the loop.</h2>
         <p class="muted">The coach does the only typing. Everyone else gets what they need from it.</p>
       </div>
       <div class="roles">
@@ -175,11 +210,10 @@
           <img src="/img/coach.jpg" width="660" height="1435" loading="lazy" alt="Coach athlete page with requirement cards and a status button beside each skill">
           <div>
             <h3>Coaches</h3>
-            <p>Tap a skill to move it from Learning to Almost there to Mastered. It works mid-practice and without signal.</p>
             <ul>
-              <li>Update a whole class on one skill at once</li>
-              <li>Send a short note to the class or one family</li>
-              <li>Answer parent questions when practice is over</li>
+              <li>Tap a skill mid-practice.</li>
+              <li>Update a whole class at once.</li>
+              <li>Done in seconds.</li>
             </ul>
           </div>
         </article>
@@ -187,11 +221,10 @@
           <img src="/img/parent.jpg" width="660" height="1435" loading="lazy" alt="Parent home screen showing three new skills this week, a video and skills still being worked on">
           <div>
             <h3>Parents</h3>
-            <p>A notification when a skill is mastered, and a weekly summary of what their child worked on.</p>
             <ul>
-              <li>Plain-language explanation of every skill</li>
-              <li>Progress toward the level, event by event</li>
-              <li>Short video clips from the coach</li>
+              <li>A push the day it happens.</li>
+              <li>A weekly summary in plain English.</li>
+              <li>Answers without the group chat.</li>
             </ul>
           </div>
         </article>
@@ -199,11 +232,10 @@
           <img src="/img/owner.jpg" width="660" height="1435" loading="lazy" alt="Owner dashboard showing 20 of 22 athletes updated this week, all parent questions answered, and coach activity">
           <div>
             <h3>Owners</h3>
-            <p>See which coaches are logging practices and how many athletes were updated this week.</p>
             <ul>
-              <li>Add your roster by pasting a list</li>
-              <li>Invite coaches and parents by email</li>
-              <li>Edit the skill library for your gym</li>
+              <li>See the week at a glance.</li>
+              <li>Add rosters in minutes.</li>
+              <li>Your gym's name on it, not ours.</li>
             </ul>
           </div>
         </article>
@@ -215,33 +247,57 @@
     <h2>What your gym gets.</h2>
     <div class="points">
       <div>
-        <h3>Skill libraries ready on day one</h3>
+        <h3>Skill libraries, ready on day one</h3>
         <p>Current USAG levels 1 to 10 and Xcel Bronze to Sapphire, with requirement groups, plus a recreational template you can edit.</p>
       </div>
       <div>
-        <h3>Built for the gym floor</h3>
+        <h3>Works offline on the gym floor</h3>
         <p>Phone in a pocket or an iPad on the wall. Updates are saved on the device and sent when the signal comes back.</p>
       </div>
       <div>
-        <h3>Questions without a group chat</h3>
-        <p>Parents ask a question from a short list. The coach answers when they have time. There is no open-ended messaging.</p>
-      </div>
-      <div>
-        <h3>Your gym's name and colours</h3>
-        <p>Your logo and accent colour appear in the app and on the invitation emails families receive.</p>
-      </div>
-      <div>
-        <h3>Each family sees only their child</h3>
+        <h3>Families see only their own child</h3>
         <p>Coaches see their classes, parents see their own children, and you see the whole gym.</p>
       </div>
       <div>
-        <h3>A weekly summary for every family</h3>
+        <h3>Questions, not group-chat chaos</h3>
+        <p>Parents ask a question from a short list, and the coach answers when they have time. There is no open-ended messaging.</p>
+      </div>
+      <div>
+        <h3>Your branding, their phones</h3>
+        <p>Your logo and accent color appear in the app and on the invitation emails families receive.</p>
+      </div>
+      <div>
+        <h3>The weekly summary writes itself</h3>
         <p>Sent once a week, built from what coaches logged. Nobody writes it by hand.</p>
       </div>
     </div>
   </section>
 
-  <section id="trial" class="band">
+  <section id="faq" class="band">
+    <div class="wrap section">
+      <h2>Fair questions.</h2>
+      <div class="faq">
+        <details>
+          <summary>"We already have iClassPro."</summary>
+          <p>Keep it. Volari doesn't do billing, attendance, or enrollment. It does the one thing nothing else does: what the family sees.</p>
+        </details>
+        <details>
+          <summary>"Parents won't install another app."</summary>
+          <p>They get an email invite, tap the link, and choose a password once. After that, updates come to them.</p>
+        </details>
+        <details>
+          <summary>"Is my athletes' data safe?"</summary>
+          <p>Families see only their own child. Coaches see only their classes. Data is never public and <a href="/privacy/">never sold</a>.</p>
+        </details>
+        <details>
+          <summary>"What does it cost?"</summary>
+          <p>The 14-day trial is free, no card required. After that, one flat monthly price for your whole gym — no per-athlete surprises.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="trial">
     <div class="wrap section">
       <div class="intro">
         <h2>How the free trial works.</h2>
@@ -250,13 +306,13 @@
       <ol class="steps">
         <li>
           <span class="step-num">1</span>
-          <h3>You send your roster</h3>
+          <h3>Send your roster</h3>
           <p>Athletes, classes and coaches. A pasted list or a spreadsheet is enough.</p>
         </li>
         <li>
           <span class="step-num">2</span>
           <h3>We set up your gym</h3>
-          <p>Your classes, skill libraries, logo and colours are in place before the first practice.</p>
+          <p>Your classes, skill libraries, logo and colors are in place before the first practice.</p>
         </li>
         <li>
           <span class="step-num">3</span>
@@ -264,6 +320,7 @@
           <p>Families are invited by email and begin to see progress from the first logged practice.</p>
         </li>
       </ol>
+      <p class="muted">Cancel anytime during the trial — your gym's data is deleted, not kept.</p>
     </div>
   </section>
 
@@ -319,7 +376,7 @@
           <label for="f-website">Website</label>
           <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <button class="btn" type="submit">Get a free trial</button>
+        <button class="btn" type="submit">Set up my gym</button>
         <p class="status" id="trial-status" role="status" aria-live="polite"></p>
       </form>
     </div>
